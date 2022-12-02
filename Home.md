@@ -109,7 +109,96 @@
   
 </details>
 
+<details>
+  <summary>Reference Config</summary>
 
+Theoretically, the following reference config can be used for any (relatively similar) generated creature build using 16 environments / agents per build by simply changing the `environment/name` parameter to the new build path (`.x86_64` file without the file ending)
+
+```
+# This config file documents all available configurations for training, evaluating or enjoying (watching an agent play in realtime) a model!
+# These are the defaults that are used if an incomplete config file was provided via the --config argument used.
+
+### ENVIRONMENT CONFIG ###
+environment:
+  type: "Unity"
+  # Environment Name (Unity environments have to specify the path to the executable)
+  name: "/home/jannik/Documents/Projektgruppe/LiDo/Unity-Builds-Generated/2B_Generated_2611/2B_Generated_2611" #change this to the current build path
+  frame_skip: 1
+  last_action_to_obs: False
+  last_reward_to_obs: False
+  obs_stacks: 1
+  grayscale: False
+  resize_vis_obs: [84, 84]
+  reset_params:
+    start-seed: 0
+    num-seeds: 100
+    view-size: 3
+
+### MODEL CONFIG ###
+model:
+  load_model: False #change this to True and the model_path to the path of the .pt file if you want to load a pre-trained model
+  model_path: "/home/jannik/Documents/Projektgruppe/LiDo/checkpoints/2B_Generated/20221119-153629_6780/Generated2B-5100.pt"
+  checkpoint_interval: 100
+  policy_activation: "swish"
+  value_activation: "relu"
+  vis_encoder: "cnn"
+  vec_encoder: "linear" # "linear", "none"
+  num_vec_encoder_units: 512 # size of input layer
+  hidden_layer: "default"
+  num_hidden_layers: 2 # number of hidden layers
+  num_hidden_units: 512 # size of each hidden layer
+  num_hidden_pre_head: 512 # size of hidden layer in head (essentially an additional hidden layer)
+  tanh_squashing: False # tanh squashing is buggy and should always be false
+  normalize_observations: True # observation normalization should always be true
+
+
+### EVALUATION CONFIG ###
+evaluation:
+  evaluate: False
+  n_workers: 1
+  seeds: [1001, 1002] #, 1003, 1004, 1005]
+  interval: 50
+
+### SAMPLER CONFIG
+sampler:
+  type: "TrajectorySampler"
+  n_workers: 8
+  worker_steps: 1024
+  buffer_size: 900 #buffer size should be greater than batchsize/(n_workers*n_agents) # this value is currently set for 8 workers and 16 agents (=128 agents) with a batch_size of 102400
+  batch_size: 102400
+
+### TRAINER CONFIG ###
+trainer:
+  algorithm: "PPO"
+  resume_at: 0
+  gamma: 0.995
+  lamda: 0.95
+  updates: 10000
+  epochs: 3
+  refresh_buffer_epoch: -1
+  n_mini_batches: 16
+  value_coefficient: 0.5
+  max_grad_norm: 0.5
+  share_parameters: False
+  normalize_advantage: "minibatch" #options: "none", "minibatch", "batch"
+  learning_rate_schedule:
+    initial: 3.0e-4
+    final: 6.0e-6
+    power: 1.0
+    max_decay_steps: 10000
+  beta_schedule:
+    initial: 0.005
+    final: 0.005
+    power: 1.0
+    max_decay_steps: 10000
+  clip_range_schedule:
+    initial: 0.2
+    final: 0.2
+    power: 1.0
+    max_decay_steps: 10000
+```
+
+</details>
 
 ### Start Training
 * navigate into neroRL repository folder
