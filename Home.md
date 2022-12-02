@@ -18,6 +18,8 @@
 * `pip install mlagents-envs==0.28.0`
 
 ### Additional Dependencies
+* `conda install docopt ruamel.yaml pip`
+* `python -m pip install gym protobuf==3.20.* opencv-python matplotlib jinja2 tensorboard`
 * Only on Windows: `pip install windows-curses==2.2.0`
 
 
