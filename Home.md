@@ -5,7 +5,7 @@
 
 ### Clone neroRL and enter folder
 * `git clone https://github.com/PG649-3D-RPG/neroRL.git`
-* currently most advanced branch: `onnx-export` -> `git checkout onnx-export`
+* currently most advanced branch: `develop` -> `git checkout develop`
 * `cd neroRL`
 
 ### Create & Install Conda Environment
