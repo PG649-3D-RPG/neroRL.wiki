@@ -15,7 +15,7 @@
 * or `conda install pytorch torchvision torchaudio cpuonly -c pytorch` if cuda is not available
 
 ### Install ml-Agents Enviroment
-* `pip install mlagents-env==0.28.0`
+* `pip install mlagents-envs==0.28.0`
 
 ### Additional Dependencies
 * Only on Windows: `pip install windows-curses==2.2.0`
