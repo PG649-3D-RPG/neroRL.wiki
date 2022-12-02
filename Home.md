@@ -115,9 +115,6 @@
 Theoretically, the following reference config can be used for any (relatively similar) generated creature build using 16 environments / agents per build by simply changing the `environment/name` parameter to the new build path (`.x86_64` file without the file ending)
 
 ```
-# This config file documents all available configurations for training, evaluating or enjoying (watching an agent play in realtime) a model!
-# These are the defaults that are used if an incomplete config file was provided via the --config argument used.
-
 ### ENVIRONMENT CONFIG ###
 environment:
   type: "Unity"
