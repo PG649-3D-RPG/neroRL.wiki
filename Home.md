@@ -204,7 +204,7 @@ trainer:
     * `--run-id` the id of the training run. Subfolders will automatically be added containing the current date and time, therefore reusing the same `run-id` is possible.
     * `--worker-id` the id for the first worker, the ids for the other workers will be offset from this. `worker-id` only needs to be set if port clashes exist when starting the training. Usually `--worker-id=6700` works fine.
     * `--out` the path to the output folder which will contain checkpoints, logs and summaries.
-
+    * `--env` the path to the build executable without the .x86_64 ending. Overrides the build path specified in the config under `environment/name`
 
 ### Output
 * Training outputs files to 3 relevant folders
