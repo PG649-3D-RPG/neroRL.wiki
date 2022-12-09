@@ -89,7 +89,7 @@
 * `value_coefficient`
 * `max_grad_norm`
 * `share_parameters` if `True` the networks share the vec_encoder layer and the hidden layers. If `False` they are created as completly different networks
-* `normalize_advantage`defines how the advantages should be normalized. There are three options: `none` ,`minibatch` and `batch`. At the moment we would recommend to use `minibatch`.
+* `normalize_advantage`defines how the advantages should be normalized. There are three options: `none` ,`minibatch` and `batch`. At the moment we would recommend to use `none`.
 * `learning_rate_schedule` defines how the learning rate should change during the training. If it should be constant set `initial`=`final`
     * `initial` the initial value
     * `final` the final value
